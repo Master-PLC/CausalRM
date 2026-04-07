@@ -48,14 +48,3 @@ python benchmark_causal_dr.py --alpha 0.5 --r01 0.1 --r10 0.2 --data_name hs --o
 ```
 
 This trains the CausalRM models on the biased-noisy data and evaluates it on the test set. Results will be saved in output_dir.
-
-### Stage 5: Merge Reward Models
-
-Running `merge_rm.py` will merge the trained CausalRM head with backbone RM into a single model directory. This is useful for downstream tasks like RLHF with verl. Run:
-
-```bash
-python merge_rm.py --src_model_dir YOUR_MODEL_PATH --src_model_class llama --rm_model_dir ./results/cache/causal_ips_hs_{alpha}_{r01}_{r10} --rm_model_class causal_ips --output_dir ./merged_rm/causal_ips_hs_{alpha}_{r01}_{r10}
-python merge_rm.py --src_model_dir YOUR_MODEL_PATH --src_model_class llama --rm_model_dir ./results/cache/causal_dr_hs_{alpha}_{r01}_{r10} --rm_model_class causal_dr --output_dir ./merged_rm/causal_dr_hs_{alpha}_{r01}_{r10}
-```
-
-Note that `src_model_class=llama` only for backbone `FsfairX-LLaMA3-RM-v0.1`, for other models you may need to customize the template in `template` directory.
